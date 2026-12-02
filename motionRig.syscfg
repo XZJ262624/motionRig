@@ -1,0 +1,61 @@
+//@cliArgs --device "MSPM0G350X" --package "LQFP-64(PM)" --part "Default"
+//@v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)"
+const sys = scripting.addModule("/ti/driverlib/SYSCTL");
+sys.forceDefaultClkConfig = true;
+sys.clockTreeEn = true;
+scripting.addModule("/ti/driverlib/Board", {}, false);
+
+const motor = scripting.addModule("/ti/driverlib/GPIO", {}, false).addInstance();
+motor.$name = "MOTOR";
+motor.port = "PORTB";
+motor.associatedPins.create(3);
+motor.associatedPins[0].$name = "IN1";
+motor.associatedPins[0].assignedPin = "15";
+motor.associatedPins[1].$name = "IN2";
+motor.associatedPins[1].assignedPin = "16";
+motor.associatedPins[2].$name = "STBY";
+motor.associatedPins[2].assignedPin = "17";
+for (const pin of motor.associatedPins) { pin.initialValue = "CLEARED"; }
+
+const button = scripting.addModule("/ti/driverlib/GPIO", {}, false).addInstance();
+button.$name = "BUTTON";
+button.port = "PORTB";
+button.associatedPins[0].$name = "S2";
+button.associatedPins[0].assignedPin = "21";
+button.associatedPins[0].direction = "INPUT";
+button.associatedPins[0].internalResistor = "PULL_UP";
+
+const pwm = scripting.addModule("/ti/driverlib/PWM", {}, false).addInstance();
+pwm.$name = "MOTOR_PWM";
+pwm.ccIndex = [1];
+pwm.timerCount = 1600;
+pwm.peripheral.$assign = "TIMA1";
+pwm.peripheral.ccp1Pin.$assign = "PB1";
+pwm.PWM_CHANNEL_1.dutyCycle = 0;
+pwm.enableShadowLoad = true;
+pwm.PWM_CHANNEL_1.shadowUpdateMode = "ZERO_EVT";
+
+const encoder = scripting.addModule("/ti/driverlib/GPIO", {}, false).addInstance();
+encoder.$name = "ENCODER";
+encoder.port = "PORTB";
+encoder.associatedPins.create(2);
+encoder.associatedPins[0].$name = "EA";
+encoder.associatedPins[0].assignedPin = "2";
+encoder.associatedPins[1].$name = "EB";
+encoder.associatedPins[1].assignedPin = "3";
+for (const pin of encoder.associatedPins) {
+    pin.direction = "INPUT";
+    pin.internalResistor = "PULL_UP";
+    pin.interruptEn = true;
+    pin.polarity = "RISE_FALL";
+}
+
+const uart = scripting.addModule("/ti/driverlib/UART", {}, false).addInstance();
+uart.$name = "WIRELESS_UART";
+uart.profile = "CONFIG_PROFILE_1";
+uart.enableInternalLoopback = false;
+uart.enabledInterrupts = [];
+uart.targetBaudRate = 115200;
+uart.peripheral.$assign = "UART1";
+uart.peripheral.rxPin.$assign = "PB7";
+uart.peripheral.txPin.$assign = "PB6";

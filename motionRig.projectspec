@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectSpec>
+  <applicability>
+    <when>
+      <context deviceFamily="ARM" deviceId="MSPM0G3507" />
+    </when>
+  </applicability>
+  <project name="motionRig" configurations="Debug" toolChain="TICLANG" connection="TIXDS110_Connection.xml" device="MSPM0G3507" ignoreDefaultDeviceSettings="true" ignoreDefaultCCSSettings="true" products="MSPM0-SDK:2.11.0.07;sysconfig:1.28.0" compilerBuildOptions="             -I${PROJECT_ROOT}             -I${PROJECT_ROOT}/${ConfigName}             -O0 -gdwarf-3             @device.opt             -I${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/third_party/CMSIS/Core/Include             -I${COM_TI_MSPM0_SDK_INSTALL_DIR}/source             -mcpu=cortex-m0plus             -march=thumbv6m             -mfloat-abi=soft             -mthumb             -Wall         " linkerBuildOptions="             -ldevice.cmd.genlibs             -L${COM_TI_MSPM0_SDK_INSTALL_DIR}/source             -L${PROJECT_ROOT}             -L${PROJECT_BUILD_DIR}/syscfg             -Wl,--rom_model             -Wl,--warn_sections             -L${CG_TOOL_ROOT}/lib             -llibc.a         " sysConfigBuildOptions="             --output .             --product ${COM_TI_MSPM0_SDK_INSTALL_DIR}/.metadata/product.json             --compiler ticlang         " sourceLookupPath="${COM_TI_MSPM0_SDK_INSTALL_DIR}/source/ti/driverlib" description="Single-motor closed-loop speed tuning rig for the LP-MSPM0G3507">
+    <property name="buildProfile" value="debug" />
+    <property name="isHybrid" value="true" />
+    <file path="makefile.defs" action="copy" />
+    <file path="main.c" action="copy" />
+    <file path="speed_control.c" action="copy" />
+    <file path="speed_control.h" action="copy" />
+    <file path="board.h" action="copy" />
+    <file path="motionRig.syscfg" action="copy" />
+    <file path="README.md" action="copy" />
+  </project>
+</projectSpec>

@@ -1,0 +1,2 @@
+# Reserve stack for foreground telemetry plus nested SysTick and encoder interrupts.
+ORDERED_OBJS += -Wl,--stack_size=2048

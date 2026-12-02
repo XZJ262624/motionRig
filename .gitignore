@@ -1,0 +1,29 @@
+# Local build outputs, preserving the verified tests and selected measurements.
+/build/*
+!/build/tuning/
+!/build/telemetry-host/
+/build/tuning/*
+!/build/tuning/five-control-test.c
+!/build/tuning/button-cycle-test.c
+!/build/tuning/low250-base-20261130-192402-652.csv
+!/build/tuning/low250-flashed-final-20261130-193248-988.csv
+!/build/tuning/low500-flashed-check-20261130-193306-223.csv
+/build/telemetry-host/*
+!/build/telemetry-host/ti_msp_dl_config.h
+
+# Printable project target. Board illustrations and vendor manuals stay local.
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/Red-circle-and-square-60mm-A4.pdf
+/MSPM0G3509LP_datasheet.pdf
+
+# Local editor settings and credentials.
+/.vscode/
+/.idea/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key
+*.pem
